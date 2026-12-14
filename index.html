@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12161f">
+    <meta name="apple-itunes-app" content="app-id=6846516001">
+    <title>Doorstep Dash: Delivery Van — Monster Town courier rush</title>
+    <meta name="description" content="Doorstep Dash is a spooky-cute racing game. Drive the delivery van, carry the glowing parcel, and beat the clock to each monster’s door. Free on iPhone and iPad.">
+    <style>
+        :root {
+            --asphalt: #12161f;
+            --street: #1b2230;
+            --curb: #2c3548;
+            --ink: #f4f1e8;
+            --paper: #f6f0e2;
+            --muted: #c9c2b2;
+            --yellow: #ffd23f;
+            --yellow-deep: #e6b20a;
+            --pumpkin: #ff6a2c;
+            --ghost: #7ef0d8;
+            --ahead: #3ddc7a;
+            --behind: #ff4d6a;
+            --porch: #1a140e;
+            --line: rgba(255, 210, 63, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; overflow-x: clip; }
+
+        body {
+            font-family: "Gill Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(540px 280px at 90% 0%, rgba(255, 106, 44, 0.18), transparent 60%),
+                radial-gradient(480px 320px at 0% 12%, rgba(126, 240, 216, 0.08), transparent 55%),
+                linear-gradient(180deg, #1a2130 0%, var(--asphalt) 38%, #0d1016 100%);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                linear-gradient(180deg, transparent 0 72px, rgba(255, 210, 63, 0.05) 72px 73px, transparent 73px),
+                repeating-linear-gradient(90deg, transparent 0 28px, rgba(255, 255, 255, 0.015) 28px 29px);
+        }
+
+        ::selection { background: rgba(255, 210, 63, 0.45); color: var(--porch); }
+
+        a { color: var(--ghost); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--yellow);
+            color: var(--porch);
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .lane {
+            height: 10px;
+            background:
+                repeating-linear-gradient(90deg, var(--yellow) 0 22px, transparent 22px 40px) center / auto 3px no-repeat,
+                var(--curb);
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(18, 22, 31, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 210, 63, 0.2);
+        }
+
+        .nav {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            min-width: 0;
+        }
+
+        .brand span { white-space: nowrap; }
+        .brand svg { width: 42px; height: 42px; display: block; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+        }
+
+        .nav-links a { color: var(--muted); text-decoration: none; }
+        .nav-links a:hover { color: var(--yellow); }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--yellow);
+            color: var(--porch) !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.18);
+        }
+
+        .store:hover { background: #ffe27a; }
+
+        .store.pumpkin {
+            background: linear-gradient(180deg, #ff8a4a, var(--pumpkin));
+            color: #fffaf4 !important;
+            box-shadow: 0 8px 0 #9a3412;
+        }
+
+        .store.pumpkin:hover { transform: translateY(1px); box-shadow: 0 7px 0 #9a3412; }
+        .store.pumpkin:active { transform: translateY(4px); box-shadow: 0 4px 0 #9a3412; }
+
+        main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 22px 72px; min-width: 0; }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero > * { min-width: 0; max-width: 100%; }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ghost);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .kicker::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ghost);
+            box-shadow: 0 0 12px var(--ghost);
+        }
+
+        h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            line-height: 0.92;
+            margin-bottom: 16px;
+            max-width: min(11ch, 100%);
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--yellow);
+        }
+
+        .lede {
+            color: var(--muted);
+            font-size: 1.14rem;
+            max-width: 36rem;
+            margin-bottom: 22px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .hero-actions .store { padding: 14px 20px; font-size: 1.02rem; }
+
+        .text-link {
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(126, 240, 216, 0.6);
+            padding-bottom: 1px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .pill {
+            border: 1px solid rgba(255, 241, 232, 0.16);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .windshield {
+            background: linear-gradient(180deg, #243044, #151a24);
+            border-radius: 28px 28px 18px 18px;
+            border: 3px solid #3a465c;
+            box-shadow:
+                0 0 0 8px #1a2030,
+                0 24px 0 #0b0e14;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .windshield::after {
+            content: "";
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            top: 0;
+            height: 28%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
+            pointer-events: none;
+        }
+
+        .windshield svg { display: block; width: 100%; max-width: 100%; height: auto; }
+
+        .meters {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .meter {
+            background: var(--street);
+            border-top: 3px solid var(--yellow);
+            border-radius: 12px;
+            padding: 12px 12px 10px;
+        }
+
+        .meter b {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 4px;
+        }
+
+        .meter span { color: var(--ink); font-weight: 700; }
+
+        section { margin-top: 78px; }
+
+        .section-head { max-width: 38rem; margin-bottom: 22px; }
+
+        h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            line-height: 1.05;
+            margin-bottom: 8px;
+        }
+
+        .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+        .route {
+            display: grid;
+            gap: 0;
+            border-left: 3px dashed rgba(255, 210, 63, 0.55);
+            margin-left: 18px;
+        }
+
+        .stop {
+            position: relative;
+            padding: 0 0 22px 28px;
+        }
+
+        .stop:last-child { padding-bottom: 0; }
+
+        .stop::before {
+            content: "";
+            position: absolute;
+            left: -11px;
+            top: 18px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--asphalt);
+            border: 3px solid var(--yellow);
+            box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.15);
+        }
+
+        .stop article {
+            background: var(--paper);
+            color: var(--porch);
+            border-radius: 16px;
+            padding: 16px 18px 14px;
+        }
+
+        .stop .house {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #9a3412;
+        }
+
+        .stop h3 { font-size: 1.28rem; margin: 2px 0 6px; }
+        .stop p { color: #4a3b2a; }
+
+        .ghost-run {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 16px;
+            background:
+                radial-gradient(420px 180px at 80% 0%, rgba(126, 240, 216, 0.16), transparent 60%),
+                var(--street);
+            border: 1px solid rgba(126, 240, 216, 0.35);
+            border-radius: 24px;
+            padding: 22px;
+        }
+
+        .ghost-run h2 { color: var(--ghost); }
+        .ghost-run .section-head { margin-bottom: 0; }
+        .ghost-run .section-head p { margin-top: 8px; }
+
+        .splits { display: grid; gap: 10px; align-content: center; }
+
+        .split {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(8, 10, 14, 0.45);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 800;
+        }
+
+        .split .ahead { color: var(--ahead); }
+        .split .behind { color: var(--behind); }
+        .split small { display: block; font-weight: 700; color: var(--muted); font-size: 0.75rem; }
+
+        .note {
+            color: var(--muted);
+            font-size: 0.82rem;
+            margin-top: 8px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .dash {
+            background: #10151d;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 241, 232, 0.08);
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .dash h3 { font-size: 1.25rem; margin-bottom: 4px; }
+        .dash p { color: var(--muted); }
+
+        .town {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 14px;
+        }
+
+        .panel {
+            background: var(--paper);
+            color: var(--porch);
+            border-radius: 22px;
+            padding: 20px 20px 16px;
+        }
+
+        .panel h3 { font-size: 1.4rem; margin-bottom: 8px; }
+        .panel p { color: #4a3b2a; }
+        .panel p + p { margin-top: 8px; }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .fact {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid rgba(255, 241, 232, 0.08);
+        }
+
+        .fact b {
+            display: block;
+            color: var(--yellow);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .close {
+            margin-top: 78px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            background: linear-gradient(90deg, #ff7a3c, #ff5a1f 55%, #d94512);
+            color: #fffaf4;
+            border-radius: 24px;
+            padding: 26px 24px;
+        }
+
+        .close h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+        .close p { max-width: 34rem; color: rgba(255, 250, 244, 0.92); }
+
+        footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 18px 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        footer a { color: var(--ink); text-decoration: none; }
+        footer a:hover { color: var(--yellow); }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid var(--ghost);
+            outline-offset: 3px;
+        }
+
+        .glow { animation: glow 2.2s ease-in-out infinite; }
+        .ghost-van { animation: fade 3s ease-in-out infinite; }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fade {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.7; }
+        }
+
+        @media (max-width: 900px) {
+            .hero, .ghost-run, .controls, .town { grid-template-columns: 1fr; }
+            .meters { grid-template-columns: 1fr 1fr; }
+            .close { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 680px) {
+            .nav, main, footer { padding-left: 16px; padding-right: 16px; }
+            .nav {
+                gap: 10px;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: start;
+            }
+            .brand { min-width: 0; max-width: 100%; font-size: 0.95rem; }
+            .nav-links {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                gap: 10px;
+                font-size: 0.9rem;
+                justify-content: space-between;
+            }
+            .nav-links .quiet { display: none; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav .store { padding: 8px 12px; font-size: 0.85rem; }
+            h1 { font-size: 2.35rem; }
+            .lede { font-size: 1.05rem; }
+            .hero-actions { width: 100%; max-width: 100%; }
+            .hero-actions .store { width: 100%; max-width: 100%; justify-content: center; }
+            .dash { grid-template-columns: 72px 1fr; }
+            .facts { grid-template-columns: 1fr; }
+            .close { padding: 22px 18px; width: 100%; }
+            .windshield { box-shadow: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .glow, .ghost-van { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="lane" aria-hidden="true"></div>
+    <div class="nav-bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#243044"/>
+                    <rect x="8" y="28" width="40" height="16" rx="4" fill="#ff6a2c"/>
+                    <path d="M40 28 h8 l8 8 v8 H40z" fill="#ffd23f"/>
+                    <rect x="14" y="31" width="12" height="7" rx="1.5" fill="#9fefff"/>
+                    <circle cx="20" cy="46" r="4.2" fill="#1a140e"/>
+                    <circle cx="46" cy="46" r="4.2" fill="#1a140e"/>
+                    <circle cx="52" cy="36" r="2" fill="#fff4c4"/>
+                    <rect x="28" y="22" width="10" height="8" rx="1.5" fill="#7ef0d8" stroke="#12161f" stroke-width="1.2"/>
+                </svg>
+                <span>Doorstep Dash</span>
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#route">Route</a>
+                <a class="quiet" href="#ghost">Ghost Run</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="store" href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </div>
+
+    <main id="content">
+        <section class="hero">
+            <div>
+                <p class="kicker">Monster Town courier rush</p>
+                <h1>The porch light is <em>already on.</em></h1>
+                <p class="lede">Monster Town wants its parcels, and the street will not pause for you. Climb into the delivery van, take the glowing package, and reach the waiting monster before the timer empties. Each drop puts time back on the clock.</p>
+                <div class="hero-actions">
+                    <a class="store pumpkin" href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="text-link" href="privacy.html">Privacy</a>
+                </div>
+                <div class="pills">
+                    <span class="pill">Free</span>
+                    <span class="pill">Racing</span>
+                    <span class="pill">Ages 9+</span>
+                    <span class="pill">iPhone &amp; iPad</span>
+                    <span class="pill">English</span>
+                    <span class="pill">Offline</span>
+                    <span class="pill">No ads</span>
+                    <span class="pill">No account</span>
+                </div>
+            </div>
+            <figure class="windshield">
+                <svg viewBox="0 0 640 460" role="img" aria-label="A night street in Monster Town. A delivery van with bright headlights carries a glowing parcel toward a porch where a small monster is waiting. A faint ghost van follows behind.">
+                    <rect width="640" height="460" fill="#1a2436"/>
+                    <circle cx="520" cy="78" r="36" fill="#f6e7b8"/>
+                    <circle cx="536" cy="70" r="30" fill="#1a2436"/>
+                    <g fill="#fff" opacity="0.75">
+                        <circle cx="70" cy="54" r="1.6"/>
+                        <circle cx="140" cy="36" r="1.2"/>
+                        <circle cx="220" cy="64" r="1.4"/>
+                        <circle cx="300" cy="40" r="1.1"/>
+                        <circle cx="390" cy="58" r="1.3"/>
+                    </g>
+                    <rect x="40" y="150" width="90" height="120" fill="#2a3548"/>
+                    <rect x="150" y="120" width="110" height="150" fill="#243044"/>
+                    <rect x="430" y="138" width="80" height="132" fill="#2c3b46"/>
+                    <rect x="530" y="160" width="70" height="110" fill="#31384a"/>
+                    <g>
+                        <rect x="58" y="168" width="18" height="22" fill="#ffd23f" opacity="0.85"/>
+                        <rect x="84" y="168" width="18" height="22" fill="#132033"/>
+                        <rect x="168" y="142" width="22" height="26" fill="#7ef0d8" opacity="0.35"/>
+                        <rect x="200" y="142" width="22" height="26" fill="#ffd23f" opacity="0.7"/>
+                        <rect x="448" y="158" width="18" height="24" fill="#ff6a2c" opacity="0.55"/>
+                    </g>
+                    <rect x="0" y="270" width="640" height="190" fill="#141922"/>
+                    <rect x="0" y="300" width="640" height="160" fill="#1c2433"/>
+                    <g stroke="#ffd23f" stroke-width="6" stroke-linecap="butt" opacity="0.9">
+                        <line x1="40" y1="368" x2="100" y2="368"/>
+                        <line x1="150" y1="368" x2="210" y2="368"/>
+                        <line x1="260" y1="368" x2="320" y2="368"/>
+                        <line x1="370" y1="368" x2="430" y2="368"/>
+                        <line x1="480" y1="368" x2="540" y2="368"/>
+                    </g>
+                    <g class="ghost-van" transform="translate(70,248)" fill="none" stroke="#7ef0d8" stroke-width="3">
+                        <rect x="20" y="28" width="120" height="48" rx="8"/>
+                        <path d="M110 28 h28 l24 22 v26 H110z"/>
+                        <circle cx="58" cy="80" r="10"/>
+                        <circle cx="140" cy="80" r="10"/>
+                    </g>
+                    <g transform="translate(168,236)">
+                        <ellipse class="glow" cx="40" cy="78" rx="70" ry="10" fill="#ffd23f" opacity="0.35"/>
+                        <rect x="8" y="30" width="132" height="52" rx="8" fill="#ff6a2c"/>
+                        <path d="M108 30 h30 l28 24 v28 h-58z" fill="#ffd23f"/>
+                        <rect x="22" y="40" width="36" height="20" rx="3" fill="#d7fbff"/>
+                        <rect x="64" y="40" width="28" height="20" rx="3" fill="#9fefff"/>
+                        <circle cx="48" cy="86" r="12" fill="#1a140e"/>
+                        <circle cx="138" cy="86" r="12" fill="#1a140e"/>
+                        <circle cx="48" cy="86" r="5" fill="#8d93a0"/>
+                        <circle cx="138" cy="86" r="5" fill="#8d93a0"/>
+                        <circle cx="156" cy="52" r="5" fill="#fff6d0"/>
+                        <circle cx="8" cy="56" r="4" fill="#ff4d6a"/>
+                    </g>
+                    <g transform="translate(250,214)">
+                        <rect class="glow" x="4" y="4" width="36" height="30" rx="4" fill="#7ef0d8"/>
+                        <rect x="8" y="8" width="28" height="22" rx="2" fill="#e8fff8" stroke="#12161f" stroke-width="2"/>
+                        <path d="M8 16 h28" stroke="#12161f" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(470,196)">
+                        <rect x="20" y="40" width="70" height="64" fill="#3a2a38"/>
+                        <rect x="36" y="18" width="38" height="28" fill="#2a2030"/>
+                        <rect x="46" y="8" width="10" height="14" fill="#5c4638"/>
+                        <rect x="30" y="58" width="18" height="22" fill="#ffd23f"/>
+                        <rect x="62" y="70" width="16" height="16" fill="#7ef0d8" opacity="0.8"/>
+                        <circle cx="92" cy="78" r="16" fill="#7dce6a"/>
+                        <circle cx="86" cy="74" r="2" fill="#1a140e"/>
+                        <circle cx="98" cy="74" r="2" fill="#1a140e"/>
+                        <path d="M86 84 q6 5 12 0" fill="none" stroke="#1a140e" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M78 70 q-6 -8 -2 -14" fill="none" stroke="#7dce6a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M106 70 q6 -8 2 -14" fill="none" stroke="#7dce6a" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <text x="36" y="430" fill="#f4f1e8" font-family="Gill Sans, Trebuchet MS, sans-serif" font-size="18" font-weight="700" opacity="0.8">Keep rolling. The next door is closer than the clock.</text>
+                </svg>
+            </figure>
+        </section>
+
+        <div class="meters" aria-label="What a run asks of you">
+            <div class="meter"><b>Clock</b><span>Hit zero and the drop fails</span></div>
+            <div class="meter"><b>Bonus</b><span>Every delivery adds time</span></div>
+            <div class="meter"><b>Arrow</b><span>A guide when you are lost</span></div>
+            <div class="meter"><b>Alarm</b><span>It sounds when time runs low</span></div>
+        </div>
+
+        <section id="route">
+            <div class="section-head">
+                <h2>One parcel. Then the next.</h2>
+                <p>The job is a chain of doors. Short streets beat pretty ones. If the van stops, the timer does not.</p>
+            </div>
+            <div class="route">
+                <div class="stop">
+                    <article>
+                        <p class="house">Stop 01 · Pickup</p>
+                        <h3>Grab the glowing package</h3>
+                        <p>The parcel is the only cargo that matters. It rides with the van until a monster is waiting on a porch.</p>
+                    </article>
+                </div>
+                <div class="stop">
+                    <article>
+                        <p class="house">Stop 02 · Streets</p>
+                        <h3>Cut the neighbourhood short</h3>
+                        <p>Monster Town is spooky-cute and hand built. Two missions lay out the blocks. The guiding arrow is there when a corner looks the same as the last one.</p>
+                    </article>
+                </div>
+                <div class="stop">
+                    <article>
+                        <p class="house">Stop 03 · Door</p>
+                        <h3>Hand it off before the bell</h3>
+                        <p>Reach the monster while the clock still has numbers on it. A finished delivery puts bonus time back, so the next porch is part of the same run.</p>
+                    </article>
+                </div>
+                <div class="stop">
+                    <article>
+                        <p class="house">Stop 04 · Again</p>
+                        <h3>Never park in the middle</h3>
+                        <p>The city keeps the list moving. Low time triggers an alarm. The useful answer is a shorter line to the next door, not a longer look at the street.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="ghost">
+            <div class="ghost-run">
+                <div class="section-head">
+                    <h2>Daily Ghost Run</h2>
+                    <p>Each day brings one new route, and every player gets that same route. A see-through van replays your own best delivery of the day. After each drop, the split is green when you are ahead of that ghost and red when you are behind. Keep the daily streak going.</p>
+                </div>
+                <div>
+                    <div class="splits" aria-hidden="true">
+                        <div class="split"><span>After drop 1<small>Versus your ghost</small></span><span class="ahead">Ahead</span></div>
+                        <div class="split"><span>After drop 2<small>Versus your ghost</small></span><span class="behind">Behind</span></div>
+                        <div class="split"><span>Streak<small>Same route tomorrow, new streets</small></span><span>Still lit</span></div>
+                    </div>
+                    <p class="note">The colors above show how a split is marked. The real gap is whatever your best run of that day recorded on the device.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="controls">
+            <div class="section-head">
+                <h2>Two ways to hold the wheel.</h2>
+                <p>Pick the control that fits the hand you actually drive with. Both stay on the touchscreen.</p>
+            </div>
+            <div class="controls">
+                <article class="dash">
+                    <svg viewBox="0 0 92 92" aria-hidden="true">
+                        <rect width="92" height="92" rx="20" fill="#1b2433"/>
+                        <circle cx="46" cy="46" r="28" fill="none" stroke="#ffd23f" stroke-width="3"/>
+                        <circle cx="46" cy="46" r="10" fill="#ff6a2c"/>
+                        <path d="M46 18 v10 M46 64 v10 M18 46 h10 M64 46 h10" stroke="#7ef0d8" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h3>Touch joystick</h3>
+                        <p>Push the stick toward the street you want. Pull it back when the van needs to reverse. The rest of the block is just where you point.</p>
+                    </div>
+                </article>
+                <article class="dash">
+                    <svg viewBox="0 0 92 92" aria-hidden="true">
+                        <rect width="92" height="92" rx="20" fill="#1b2433"/>
+                        <rect x="16" y="28" width="22" height="36" rx="6" fill="#ffd23f"/>
+                        <rect x="54" y="28" width="22" height="36" rx="6" fill="#ff6a2c"/>
+                        <path d="M22 40 h10 M27 35 v10" stroke="#1a140e" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <h3>Arcade buttons</h3>
+                        <p>Prefer a classic pad? Switch over. The buttons can sit for a left hand or a right hand, so the thumb that steers is the one you choose.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="town">
+            <div class="section-head">
+                <h2>A neighbourhood with the lights on.</h2>
+                <p>Two missions, drawn as a spooky-cute town rather than a blank track. The monsters are customers. The van is the whole garage.</p>
+            </div>
+            <div class="town">
+                <article class="panel">
+                    <h3>Made to be driven offline</h3>
+                    <p>Doorstep Dash is listed as a free racing game for iPhone and iPad. The same listing says it plays offline, with no ads and no accounts.</p>
+                    <p>It asks for iOS 15 or iPadOS 15 or later. The store page shows a size of about 81.9 MB, an age rating of 9+, and English as the language. The 9+ rating notes infrequent cartoon or fantasy violence and horror or fear themes.</p>
+                    <p>The listing also names iPod touch, Apple silicon Mac, and Apple Vision, and it marks the Mac version as not verified.</p>
+                </article>
+                <div class="facts">
+                    <article class="fact"><b>Price</b>Free</article>
+                    <article class="fact"><b>Category</b>Racing</article>
+                    <article class="fact"><b>Age</b>9+</article>
+                    <article class="fact"><b>Language</b>English</article>
+                    <article class="fact"><b>Size</b>About 81.9 MB</article>
+                    <article class="fact"><b>Requires</b>iOS 15 or later</article>
+                </div>
+            </div>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>Deliver the whole list.</h2>
+                <p>A glowing parcel, a van that can reverse, and a ghost of the run you already drove better.</p>
+            </div>
+            <a class="store" href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <div class="lane" aria-hidden="true"></div>
+    <footer>
+        <span>Doorstep Dash: Delivery Van</span>
+        <span>© LOOWZ</span>
+        <a href="privacy.html">Privacy</a>
+    </footer>
+</body>
+</html>

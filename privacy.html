@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12161f">
+    <title>Privacy — Doorstep Dash: Delivery Van</title>
+    <meta name="description" content="Privacy policy for Doorstep Dash: Delivery Van. The App Store label says this game does not collect data. It is described as offline, with no ads and no accounts.">
+    <style>
+        :root {
+            --asphalt: #12161f;
+            --street: #1b2230;
+            --curb: #2c3548;
+            --ink: #f4f1e8;
+            --paper: #f6f0e2;
+            --muted: #c9c2b2;
+            --yellow: #ffd23f;
+            --pumpkin: #ff6a2c;
+            --ghost: #7ef0d8;
+            --ahead: #3ddc7a;
+            --porch: #1a140e;
+            --body: #d9d3c6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; overflow-x: clip; }
+
+        body {
+            font-family: "Gill Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(520px 240px at 100% 0%, rgba(255, 106, 44, 0.16), transparent 62%),
+                radial-gradient(420px 280px at 0% 20%, rgba(126, 240, 216, 0.07), transparent 58%),
+                linear-gradient(180deg, #1a2130 0%, var(--asphalt) 42%, #0d1016 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection { background: rgba(255, 210, 63, 0.45); color: var(--porch); }
+
+        a { color: var(--ghost); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--yellow);
+            color: var(--porch);
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .lane {
+            height: 10px;
+            background:
+                repeating-linear-gradient(90deg, var(--yellow) 0 22px, transparent 22px 40px) center / auto 3px no-repeat,
+                var(--curb);
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(18, 22, 31, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 210, 63, 0.2);
+        }
+
+        .nav {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 800;
+            min-width: 0;
+        }
+
+        .brand span { white-space: nowrap; }
+        .brand svg { width: 42px; height: 42px; display: block; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+        }
+
+        .nav-links a { color: var(--muted); text-decoration: none; }
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { color: var(--yellow); }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--yellow);
+            color: var(--porch) !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .store:hover { background: #ffe27a; }
+
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 22px 64px;
+            display: grid;
+            grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            min-width: 0;
+        }
+
+        .rail {
+            position: sticky;
+            top: 84px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .rail a {
+            text-decoration: none;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--yellow);
+            border-radius: 0 12px 12px 0;
+            padding: 10px 12px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .rail a:hover { color: var(--yellow); }
+
+        .sheet { min-width: 0; }
+
+        header.sheet-top { margin-bottom: 18px; }
+
+        .kicker {
+            color: var(--ghost);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            font-weight: 800;
+            margin-bottom: 12px;
+            max-width: min(16ch, 100%);
+        }
+
+        .deck { color: var(--body); font-size: 1.08rem; max-width: 40rem; }
+
+        .dated {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .label-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 8px;
+        }
+
+        .label {
+            background: #10241f;
+            color: var(--ahead);
+            border: 1px solid rgba(61, 220, 122, 0.45);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .block {
+            margin-top: 14px;
+            background: rgba(14, 18, 26, 0.72);
+            border: 1px solid rgba(244, 241, 232, 0.08);
+            border-radius: 18px;
+            padding: 18px 18px 16px;
+        }
+
+        .block.ghost { box-shadow: inset 3px 0 0 var(--ghost); }
+        .block.pump { box-shadow: inset 3px 0 0 var(--pumpkin); }
+        .block.lamp { box-shadow: inset 3px 0 0 var(--yellow); }
+
+        h2 {
+            font-size: 1.28rem;
+            letter-spacing: -0.02em;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .block p { color: var(--body); margin-bottom: 8px; }
+        .block p:last-child { margin-bottom: 0; }
+
+        .block ul {
+            margin: 8px 0 8px 1.1rem;
+            color: var(--body);
+        }
+
+        .block li { margin: 4px 0; }
+
+        .end {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .end a.back {
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(126, 240, 216, 0.6);
+        }
+
+        footer {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        footer a { color: var(--ink); text-decoration: none; }
+        footer a:hover { color: var(--yellow); }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid var(--ghost);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+            main { grid-template-columns: 1fr; }
+            .rail { position: static; grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 680px) {
+            .nav, main, footer { padding-left: 16px; padding-right: 16px; }
+            .nav {
+                gap: 10px;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: start;
+            }
+            .brand { min-width: 0; max-width: 100%; font-size: 0.95rem; }
+            .nav-links {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                gap: 10px;
+                font-size: 0.9rem;
+                justify-content: space-between;
+            }
+            .nav-links .quiet { display: none; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav .store { padding: 8px 12px; font-size: 0.85rem; }
+            .rail { grid-template-columns: 1fr; }
+            h1 { font-size: 2.15rem; }
+            .deck { font-size: 1.02rem; }
+            .end .store { max-width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="lane" aria-hidden="true"></div>
+    <div class="nav-bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#243044"/>
+                    <rect x="8" y="28" width="40" height="16" rx="4" fill="#ff6a2c"/>
+                    <path d="M40 28 h8 l8 8 v8 H40z" fill="#ffd23f"/>
+                    <rect x="14" y="31" width="12" height="7" rx="1.5" fill="#9fefff"/>
+                    <circle cx="20" cy="46" r="4.2" fill="#1a140e"/>
+                    <circle cx="46" cy="46" r="4.2" fill="#1a140e"/>
+                    <circle cx="52" cy="36" r="2" fill="#fff4c4"/>
+                    <rect x="28" y="22" width="10" height="8" rx="1.5" fill="#7ef0d8" stroke="#12161f" stroke-width="1.2"/>
+                </svg>
+                <span>Doorstep Dash</span>
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="index.html#ghost">The game</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="store" href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </div>
+
+    <main id="content">
+        <nav class="rail" aria-label="On this page">
+            <a href="#label">Privacy label</a>
+            <a href="#device">On the device</a>
+            <a href="#ghost">Ghost runs</a>
+            <a href="#streets">Not your location</a>
+            <a href="#players">Players</a>
+            <a href="#apple">Apple and this site</a>
+            <a href="#ask">Questions</a>
+        </nav>
+
+        <article class="sheet">
+            <header class="sheet-top">
+                <p class="kicker">Dispatch sheet · Doorstep Dash</p>
+                <h1>Nothing in the van is sent back.</h1>
+                <p class="deck">Doorstep Dash: Delivery Van is a racing game about a courier van, a glowing parcel, and the monsters waiting on porches in Monster Town. This is the privacy policy for that game and for the pages in this folder.</p>
+                <p class="dated">Effective 14 December 2026. Written for the App Store listing that calls the game free, offline, without ads, and without accounts, and whose privacy label says data is not collected.</p>
+                <div class="label-row" aria-label="Practices named on the store listing">
+                    <span class="label">Data not collected</span>
+                    <span class="label">Plays offline</span>
+                    <span class="label">No ads</span>
+                    <span class="label">No account</span>
+                </div>
+            </header>
+
+            <section class="block lamp" id="label">
+                <h2>Who publishes the van</h2>
+                <p>The copyright line on the App Store listing is LOOWZ. The seller is the seller named on that same listing. These pages describe the game. They do not publish a home address, a personal email, or a separate personal site.</p>
+                <p>Apple’s App Store, Apple ID, payments, device backup, and Screen Time stay with Apple. This sheet does not rewrite Apple’s terms.</p>
+            </section>
+
+            <section class="block ghost" id="device">
+                <h2>What a phone can keep after a run</h2>
+                <p>On the iPhone or iPad where you installed Doorstep Dash, the game can remember the kind of progress a driving game needs in order to open again where you left it:</p>
+                <ul>
+                    <li>How far you are through the two hand-crafted missions.</li>
+                    <li>Whether you drive with the touch joystick or with arcade buttons, and which hand those buttons use.</li>
+                    <li>Your daily streak.</li>
+                    <li>The best delivery of the current Daily Ghost Run, so a see-through van can replay that drive.</li>
+                </ul>
+                <p>Starting a run does not ask for a name, an email address, contacts, photos, or a microphone. There is no courier profile to create.</p>
+            </section>
+
+            <section class="block pump" id="ghost">
+                <h2>The ghost is your own best drop</h2>
+                <p>The Daily Ghost Run is described as one new route each day, the same route for every player. The ghost van replays your best run of that day. Split times after each delivery compare you with that replay: green when you are ahead, red when you are behind.</p>
+                <p>That replay is a trace of how the van moved inside the game. It is not a camera recording of you, and it does not use the microphone. The listing also says the game plays offline and that the developer does not collect data. This policy therefore treats the ghost, the streak, and the mission progress as information that stays on the device. It does not describe a publisher server that stores runs under your name.</p>
+            </section>
+
+            <section class="block lamp" id="streets">
+                <h2>Monster Town is not a map of you</h2>
+                <p>The neighbourhood is a made-up spooky-cute town. The guiding arrow points along those streets when you are lost in the mission. It is not a turn-by-turn route of your real-world location, and the game is not described as reading precise location.</p>
+                <p>The store text does not name an advertising network, a login, or an analytics company. This page will not invent those names. A later version that adds accounts, ads, purchases, or any data that leaves the device needs a replacement policy. Until then, the sentences here belong to the listing described above.</p>
+            </section>
+
+            <section class="block ghost" id="players">
+                <h2>The 9+ rating and younger players</h2>
+                <p>Apple rates Doorstep Dash 9+. The rating notes infrequent cartoon or fantasy violence and horror or fear themes. Children can still end up with the game on a family device.</p>
+                <p>The game does not ask a child for a name, a birthday, a school, or a parent’s email. The privacy label says the app does not collect data, and the description says there are no ads and no accounts. A parent who wants the game gone can delete it. Screen Time and Family Sharing are Apple’s controls for that choice.</p>
+            </section>
+
+            <section class="block pump" id="apple">
+                <h2>The download, the backup, and these pages</h2>
+                <p>You get Doorstep Dash from the App Store. The listing presents it as free. The publisher does not receive your payment card from that install. Questions about an Apple ID, a receipt, or a refund belong with Apple.</p>
+                <p>If you back up the device with Apple, Apple may include the app’s local data in that backup, including a saved ghost run or a streak. That backup is Apple’s. The publisher does not read it and does not keep a second copy of your deliveries.</p>
+                <p>This introduction and this policy are static pages. They have no form, no comment box, and no script that receives a route, a split time, or a streak. Opening them in a browser does not submit a run. The host that serves the files may write ordinary connection logs for the request itself. The game does not post Monster Town progress to this website.</p>
+                <p>Deleting the app is how you clear that install. iOS removes the app’s local container in the usual way, including mission progress, the control choice, the streak, and the ghost of your best daily run. There is no publisher account to close. Deleting the app does not erase an Apple backup or the App Store’s record of the download. Those stay with Apple.</p>
+                <p>Privacy laws such as the GDPR speak to personal data a controller actually holds. Doorstep Dash, as this sheet describes it, does not keep a player file the publisher can look up, export, or correct from a server. A message to the publisher cannot delete an Apple backup. This page does not invent a legal basis for a data pipeline the current listing does not describe.</p>
+            </section>
+
+            <section class="block lamp" id="ask">
+                <h2>When the route changes, and how to ask</h2>
+                <p>The date at the top belongs to this text. If a later build starts collecting data, showing ads, opening accounts, or selling anything, this page will be replaced and the date will move with it. If the App Store privacy label for the build on sale and this page ever disagree, trust the label, and this page should be brought back in line with it.</p>
+                <p>Questions about this policy can go through the support route on the App Store product page for <a href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4">Doorstep Dash: Delivery Van</a>. Do not send an Apple ID password. The game does not have an account password to reset.</p>
+            </section>
+
+            <div class="end">
+                <a class="back" href="index.html">Back to the route</a>
+                <a class="store" href="https://apps.apple.com/us/app/doorstep-dash-delivery-van/id6846516001?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </div>
+        </article>
+    </main>
+
+    <div class="lane" aria-hidden="true"></div>
+    <footer>
+        <span>Doorstep Dash: Delivery Van</span>
+        <span>Privacy policy · © LOOWZ</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>
